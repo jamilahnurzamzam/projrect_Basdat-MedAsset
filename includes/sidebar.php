@@ -39,8 +39,8 @@
         </li>
 
         <li>
-            <a href="#">
-                Pengadaan
+            <a href="/Project-MedAsset/pages/pengadaan.php">
+                Data Pengadaan
             </a>
         </li>
 
@@ -69,13 +69,11 @@
         <p class="menu-label">Pengaturan</p>
 
         <ul class="menu">
-
             <li>
-                <a href="#">
+                <a href="/Project-MedAsset/pages/petugas.php">
                     Akun Petugas
                 </a>
             </li>
-
         </ul>
 
     <?php endif; ?>
