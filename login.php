@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -19,8 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $query = $pdo->prepare(
         "SELECT * FROM petugas
-         WHERE username = :username
-         AND status = 1"
+        WHERE username = :username
+        AND status = 1"
     );
 
     $query->execute([
