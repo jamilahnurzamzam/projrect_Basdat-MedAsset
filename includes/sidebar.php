@@ -1,0 +1,66 @@
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Med<span>Asset</span>
+    </div>
+
+    <p class="menu-label">Menu Utama</p>
+
+    <ul class="menu">
+
+        <li>
+            <a href="/Project-MedAsset/index.php">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/Project-MedAsset/pages/alat_medis.php">
+                Data Alat Medis
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Pengadaan
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Peminjaman
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Pemeliharaan
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Laporan
+            </a>
+        </li>
+
+    </ul>
+
+    <?php if ($_SESSION['role'] === 'admin') : ?>
+
+        <p class="menu-label">Pengaturan</p>
+
+        <ul class="menu">
+
+            <li>
+                <a href="#">
+                    Akun Petugas
+                </a>
+            </li>
+
+        </ul>
+
+    <?php endif; ?>
+
+</aside>
