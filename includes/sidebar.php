@@ -45,14 +45,14 @@
         </li>
 
         <li>
-            <a href="#">
-                Peminjaman
+            <a href="/Project-MedAsset/pages/peminjaman.php">
+                Data Peminjaman
             </a>
         </li>
 
         <li>
-            <a href="#">
-                Pemeliharaan
+            <a href="/Project-MedAsset/pages/pemeliharaan.php">
+                Data Pemeliharaan
             </a>
         </li>
 
