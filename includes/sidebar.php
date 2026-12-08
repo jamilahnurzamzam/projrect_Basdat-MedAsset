@@ -15,6 +15,11 @@
             </a>
         </li>
 
+        <li><a href="/Project-MedAsset/pages/kategori.php">
+                Data Kategori
+            </a>
+        </li>
+
         <li>
             <a href="/Project-MedAsset/pages/alat_medis.php">
                 Data Alat Medis

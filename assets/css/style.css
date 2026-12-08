@@ -359,3 +359,51 @@ body {
 .btn-hapus:hover {
     background-color: #b91c1c;
 }
+
+
+/* Tampilan tombol aksi kategori */
+.aksi-kategori {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Pengaturan tombol aksi kategori */
+.aksi-kategori {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* Tombol Edit */
+.aksi-kategori a.btn-edit {
+    display: inline-block;
+    background-color: #0F5C6E;
+    color: #FFFFFF !important;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none !important;
+    font-size: 15px;
+    border: none;
+}
+
+/* Tombol Hapus */
+.aksi-kategori button.btn-hapus {
+    display: inline-block;
+    background-color: #DC2626;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Form tombol Hapus */
+.aksi-kategori form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
