@@ -21,6 +21,18 @@
         </li>
 
         <li>
+            <a href="/Project-MedAsset/pages/lokasi.php">
+                Data Lokasi
+            </a>
+        </li>
+
+        <li>
+            <a href="/Project-MedAsset/pages/supplier.php">
+                Data Supplier
+            </a>
+        </li>
+
+        <li>
             <a href="/Project-MedAsset/pages/alat_medis.php">
                 Data Alat Medis
             </a>
