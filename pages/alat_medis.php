@@ -48,7 +48,7 @@ include '../includes/sidebar.php';
 
             <h3>Daftar Alat Medis</h3>
 
-            <a href="/Project-MedAsset/pages/tambah_alat.php"
+            <a href="/projrect_Basdat-MedAsset/pages/tambah_alat.php"
                 class="btn-primary">
                 + Tambah Alat Medis
             </a>
