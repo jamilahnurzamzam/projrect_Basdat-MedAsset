@@ -28,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $petugas = $query->fetch();
 
+    // Memeriksa username dan password
     if ($petugas && password_verify($password, $petugas['password'])) {
 
         session_regenerate_id(true);
