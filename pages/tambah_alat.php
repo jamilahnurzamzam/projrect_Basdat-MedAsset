@@ -206,7 +206,7 @@ include '../includes/sidebar.php';
                     Simpan Data
                 </button>
 
-                <a href="/Project-MedAsset/pages/alat_medis.php"
+                <a href="/projrect_Basdat-MedAsset/pages/alat_medis.php"
                     class="btn-secondary">
                     Kembali
                 </a>

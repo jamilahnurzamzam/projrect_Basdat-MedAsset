@@ -6,7 +6,7 @@
 
     <title>MedAsset - Inventaris Alat Medis</title>
 
-    <link rel="stylesheet" href="/Project-MedAsset/assets/css/style.css">
+    <link rel="stylesheet" href="/projrect_Basdat-MedAsset/assets/css/style.css">
 </head>
 
 <body>

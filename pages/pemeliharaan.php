@@ -1,3 +1,4 @@
+
 <?php
 require_once '../includes/auth.php';
 require_once '../config/koneksi.php';
@@ -31,23 +32,42 @@ include '../includes/sidebar.php';
         </div>
     </div>
 
-    <section class="content">
+    <section class="content maintenance-page">
 
-        <h1 class="page-title">Data Pemeliharaan</h1>
+        <div class="page-heading-row">
+            <div>
+                <span class="section-overline">MANAJEMEN INVENTARIS</span>
+                <h1 class="page-title">Data Pemeliharaan</h1>
+                <p class="page-description">
+                    Pantau riwayat perawatan dan perbaikan alat medis.
+                </p>
+            </div>
 
-        <p class="page-description">
-            Mengelola pemeliharaan dan perbaikan alat medis.
-        </p>
+            <div class="asset-total">
+                <span class="asset-total-icon">✦</span>
+                <div>
+                    <strong><?= count($data); ?></strong>
+                    <small>Total Pemeliharaan</small>
+                </div>
+            </div>
+        </div>
 
-        <div class="card">
+        <div class="asset-table-card">
 
-            <a href="tambah_pemeliharaan.php" class="btn-primary">
-                + Tambah Pemeliharaan
-            </a>
+            <div class="asset-table-header">
+                <div>
+                    <h3>Riwayat Pemeliharaan</h3>
+                    <p>Informasi perawatan alat medis dan petugas yang menangani.</p>
+                </div>
 
-            <div style="overflow-x: auto; margin-top: 20px;">
+                <a href="tambah_pemeliharaan.php" class="btn-add-asset">
+                    <span>+</span> Tambah Pemeliharaan
+                </a>
+            </div>
 
-                <table class="data-table">
+            <div class="table-responsive">
+
+                <table class="asset-table maintenance-table">
 
                     <thead>
                         <tr>
@@ -72,46 +92,89 @@ include '../includes/sidebar.php';
 
                             <?php foreach ($data as $row) : ?>
 
+                                <?php
+                                $status = strtolower(trim($row['status_pemeliharaan'] ?? ''));
+                                $statusClass = 'status-neutral';
+
+                                if (in_array($status, ['selesai', 'baik'])) {
+                                    $statusClass = 'status-success';
+                                } elseif (in_array($status, ['proses', 'diproses', 'dalam proses'])) {
+                                    $statusClass = 'status-process';
+                                } elseif (in_array($status, ['tertunda', 'dibatalkan'])) {
+                                    $statusClass = 'status-cancelled';
+                                }
+                                ?>
+
                                 <tr>
-                                    <td><?= $no++; ?></td>
-
-                                    <td><?= htmlspecialchars($row['id_pemeliharaan']); ?></td>
-
                                     <td>
-                                        <?= htmlspecialchars($row['kode_alat'] . ' - ' . $row['nama_alat']); ?>
+                                        <span class="row-number"><?= $no++; ?></span>
                                     </td>
 
-                                    <td><?= htmlspecialchars($row['nama_petugas']); ?></td>
-
-                                    <td><?= htmlspecialchars($row['tanggal_pemeliharaan']); ?></td>
-
-                                    <td><?= htmlspecialchars($row['jenis_pemeliharaan']); ?></td>
-
-                                    <td><?= htmlspecialchars($row['deskripsi_singkat'] ?? '-'); ?></td>
-
                                     <td>
-                                        Rp<?= number_format($row['biaya'], 0, ',', '.'); ?>
+                                        <span class="maintenance-id">
+                                            <?= htmlspecialchars($row['id_pemeliharaan']); ?>
+                                        </span>
                                     </td>
 
-                                    <td><?= htmlspecialchars($row['status_pemeliharaan']); ?></td>
+                                    <td>
+                                        <div class="maintenance-asset">
+                                            <strong><?= htmlspecialchars($row['nama_alat']); ?></strong>
+                                            <small><?= htmlspecialchars($row['kode_alat']); ?></small>
+                                        </div>
+                                    </td>
 
-                                    <td class="aksi-kategori">
+                                    <td>
+                                        <span class="maintenance-staff">
+                                            <?= htmlspecialchars($row['nama_petugas']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="maintenance-date">
+                                            <?= htmlspecialchars($row['tanggal_pemeliharaan']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="maintenance-type">
+                                            <?= htmlspecialchars($row['jenis_pemeliharaan']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="maintenance-description">
+                                            <?= htmlspecialchars($row['deskripsi_singkat'] ?? '-'); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="maintenance-cost">
+                                            Rp<?= number_format($row['biaya'], 0, ',', '.'); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="procurement-status <?= $statusClass; ?>">
+                                            <?= htmlspecialchars($row['status_pemeliharaan']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td class="asset-actions maintenance-actions">
 
                                         <a href="edit_pemeliharaan.php?id=<?= urlencode($row['id_pemeliharaan']); ?>"
-                                           class="btn-edit">
+                                            class="btn-edit">
                                             Edit
                                         </a>
 
                                         <form action="hapus_pemeliharaan.php" method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus data pemeliharaan ini?');">
+                                            onsubmit="return confirm('Yakin ingin menghapus data pemeliharaan ini?');">
 
                                             <input type="hidden" name="id_pemeliharaan"
-                                                   value="<?= htmlspecialchars($row['id_pemeliharaan']); ?>">
+                                                value="<?= htmlspecialchars($row['id_pemeliharaan']); ?>">
 
                                             <button type="submit" class="btn-hapus">
                                                 Hapus
                                             </button>
-
                                         </form>
 
                                     </td>
@@ -122,8 +185,11 @@ include '../includes/sidebar.php';
                         <?php else : ?>
 
                             <tr>
-                                <td colspan="10">
-                                    Belum ada data pemeliharaan.
+                                <td colspan="10" class="empty-table">
+                                    <div class="empty-table-content">
+                                        <span>Belum ada data pemeliharaan</span>
+                                        <small>Riwayat pemeliharaan akan ditampilkan di sini.</small>
+                                    </div>
                                 </td>
                             </tr>
 
@@ -134,6 +200,16 @@ include '../includes/sidebar.php';
                 </table>
 
             </div>
+
+            <div class="asset-table-footer">
+                <span class="table-footer-status">
+                    <span class="status-dot"></span>
+                    Data pemeliharaan
+                </span>
+
+                <span>Total <?= count($data); ?> data</span>
+            </div>
+
         </div>
 
     </section>
