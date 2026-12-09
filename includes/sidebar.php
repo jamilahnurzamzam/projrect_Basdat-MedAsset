@@ -1,5 +1,6 @@
 
 <?php
+
 $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 $currentRole = $_SESSION['role'] ?? '';
 
@@ -65,17 +66,19 @@ $menus = [
     ],
     [
         'label' => 'Laporan',
-        'url' => '#',
-        'pages' => [],
+        'url' => $baseUrl . '/pages/laporan.php',
+        'pages' => ['laporan.php'],
         'icon' => '<path d="M4 19V5M4 19h17"/><path d="M8 16v-4M13 16V7M18 16v-7"/>'
     ]
 ];
+
 ?>
 
 <aside class="sidebar">
 
     <!-- LOGO MEDASSET -->
     <div class="logo">
+
         <span class="logo-symbol">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2"
@@ -88,7 +91,9 @@ $menus = [
         <span class="logo-name">
             Med<span>Asset</span>
         </span>
+
     </div>
+
 
     <!-- MENU UTAMA -->
     <p class="menu-label">Menu Utama</p>
@@ -98,11 +103,17 @@ $menus = [
         <?php foreach ($menus as $menu): ?>
 
             <?php
-                $isActive = in_array($currentPage, $menu['pages'], true);
+                $isActive = in_array(
+                    $currentPage,
+                    $menu['pages'],
+                    true
+                );
+
                 $activeClass = $isActive ? 'active' : '';
             ?>
 
             <li>
+
                 <a
                     href="<?= htmlspecialchars($menu['url'], ENT_QUOTES, 'UTF-8'); ?>"
                     class="<?= $activeClass; ?>"
@@ -111,14 +122,18 @@ $menus = [
                 >
 
                     <span class="menu-icon" aria-hidden="true">
+
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
                              stroke-width="1.8"
                              stroke-linecap="round"
                              stroke-linejoin="round">
+
                             <?= $menu['icon']; ?>
+
                         </svg>
+
                     </span>
 
                     <span class="menu-text">
@@ -130,11 +145,13 @@ $menus = [
                     <?php endif; ?>
 
                 </a>
+
             </li>
 
         <?php endforeach; ?>
 
     </ul>
+
 
     <!-- MENU PENGATURAN KHUSUS ADMIN -->
     <?php if ($currentRole === 'admin'): ?>
@@ -146,50 +163,104 @@ $menus = [
         <ul class="menu">
 
             <?php
+
                 $petugasActive = in_array(
                     $currentPage,
-                    ['petugas.php', 'tambah_petugas.php', 'edit_petugas.php', 'hapus_petugas.php'],
+                    [
+                        'petugas.php',
+                        'tambah_petugas.php',
+                        'edit_petugas.php',
+                        'hapus_petugas.php'
+                    ],
                     true
                 );
+
             ?>
 
             <li>
+
                 <a
                     href="<?= $baseUrl; ?>/pages/petugas.php"
                     class="<?= $petugasActive ? 'active' : ''; ?>"
                     <?= $petugasActive ? 'aria-current="page"' : ''; ?>
+                    title="Akun Petugas"
                 >
 
                     <span class="menu-icon" aria-hidden="true">
+
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
                              stroke-width="1.8"
                              stroke-linecap="round"
                              stroke-linejoin="round">
+
                             <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="10" cy="7" r="4"/>
                             <path d="M20 8v6M17 11h6"/>
+
                         </svg>
+
                     </span>
 
-                    <span class="menu-text">Akun Petugas</span>
+                    <span class="menu-text">
+                        Akun Petugas
+                    </span>
 
                     <?php if ($petugasActive): ?>
                         <span class="menu-active-indicator"></span>
                     <?php endif; ?>
 
                 </a>
+
             </li>
 
         </ul>
 
     <?php endif; ?>
 
+
+    <!-- MENU LOGOUT -->
+    <div class="sidebar-logout">
+
+        <a href="<?= $baseUrl; ?>/logout.php"
+           class="logout-link"
+           title="Logout"
+           onclick="return confirm('Apakah kamu yakin ingin keluar dari akun?');">
+
+            <span class="menu-icon" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+
     <!-- SIDEBAR FOOTER -->
     <div class="sidebar-footer">
+
         <span class="sidebar-footer-dot"></span>
+
         <span>MedAsset Management System</span>
+
     </div>
 
 </aside>

@@ -1,3 +1,4 @@
+
 <?php
 
 require_once '../includes/auth.php';
@@ -18,6 +19,7 @@ include '../includes/sidebar.php';
 
 <main class="main-content">
 
+    <!-- NAVBAR -->
     <div class="navbar">
         <h2>Data Kategori</h2>
 
@@ -27,90 +29,180 @@ include '../includes/sidebar.php';
         </div>
     </div>
 
-    <section class="content">
+    <section class="content asset-page">
 
-        <h1 class="page-title">Data Kategori</h1>
+        <!-- PAGE HEADING -->
+        <div class="page-heading-row">
 
-        <p class="page-description">
-            Daftar kategori alat medis yang digunakan dalam sistem.
-        </p>
+            <div>
+                <span class="section-overline">MASTER DATA INVENTARIS</span>
 
-        <div class="card">
+                <h1 class="page-title">Data Kategori</h1>
 
-            <h3>Daftar Kategori</h3>
+                <p class="page-description">
+                    Kelola pengelompokan kategori untuk setiap alat medis
+                    agar data inventaris lebih terorganisir.
+                </p>
+            </div>
 
-            <a href="tambah_kategori.php" class="btn-primary">
-                + Tambah Kategori
-            </a>
+            <div class="asset-total">
+                <span class="asset-total-icon">▦</span>
 
-            <table class="data-table">
+                <div>
+                    <strong><?= number_format(count($dataKategori), 0, ',', '.'); ?></strong>
+                    <small>Total Kategori</small>
+                </div>
+            </div>
 
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>ID Kategori</th>
-                        <th>Nama Kategori</th>
-                        <th>Deskripsi</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+        </div>
 
-                <tbody>
+        <!-- TABLE CARD -->
+        <div class="asset-table-card">
 
-                    <?php if (count($dataKategori) > 0) : ?>
+            <div class="asset-table-header">
 
-                        <?php $no = 1; ?>
+                <div>
+                    <span class="section-overline">CATEGORY MANAGEMENT</span>
 
-                        <?php foreach ($dataKategori as $kategori) : ?>
+                    <h2>Daftar Kategori</h2>
+
+                    <p>
+                        Informasi kategori alat medis yang terdaftar dalam sistem.
+                    </p>
+                </div>
+
+                <a href="tambah_kategori.php" class="btn-add-asset">
+                    <span class="btn-add-icon">+</span>
+                    Tambah Kategori
+                </a>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table class="data-table asset-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID Kategori</th>
+                            <th>Nama Kategori</th>
+                            <th>Deskripsi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <?php if (count($dataKategori) > 0) : ?>
+
+                            <?php $no = 1; ?>
+
+                            <?php foreach ($dataKategori as $kategori) : ?>
+
+                                <tr>
+
+                                    <td>
+                                        <span class="row-number">
+                                            <?= $no++; ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="asset-code">
+                                            <?= htmlspecialchars($kategori['id_kategori']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="asset-name">
+                                            <?= htmlspecialchars($kategori['nama_kategori']); ?>
+                                        </strong>
+                                    </td>
+
+                                    <td class="category-description">
+                                        <?= htmlspecialchars($kategori['deskripsi_singkat'] ?? '-'); ?>
+                                    </td>
+
+                                    <td>
+                                        <div class="asset-actions aksi-kategori">
+
+                                            <a
+                                                href="edit_kategori.php?id=<?= urlencode($kategori['id_kategori']); ?>"
+                                                class="btn-edit"
+                                            >
+                                                <span aria-hidden="true">✎</span>
+                                                Edit
+                                            </a>
+
+                                            <form
+                                                action="hapus_kategori.php"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus kategori ini?');"
+                                            >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_kategori"
+                                                    value="<?= htmlspecialchars($kategori['id_kategori']); ?>"
+                                                >
+
+                                                <button type="submit" class="btn-hapus">
+                                                    <span aria-hidden="true">×</span>
+                                                    Hapus
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        <?php else : ?>
 
                             <tr>
-                                <td><?= $no++; ?></td>
+                                <td colspan="5" class="empty-table">
 
-                                <td>
-                                    <?= htmlspecialchars($kategori['id_kategori']); ?>
-                                </td>
+                                    <div class="empty-table-content">
+                                        <span class="empty-table-icon">▦</span>
 
-                                <td>
-                                    <?= htmlspecialchars($kategori['nama_kategori']); ?>
-                                </td>
+                                        <strong>Belum Ada Data Kategori</strong>
 
-                                <td>
-                                    <?= htmlspecialchars($kategori['deskripsi_singkat'] ?? '-'); ?>
-                                </td>
-
-                                
-                                <td>
-                                    <div class="aksi-kategori">
-                                        <a href="edit_kategori.php?id=<?= urlencode($kategori['id_kategori']); ?>"
-                                            class="btn-edit">
-                                            Edit
-                                        </a>
-
-                                        <form action="hapus_kategori.php" method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
-                                            <input type="hidden" name="id_kategori"
-                                                value="<?= htmlspecialchars($kategori['id_kategori']); ?>">
-                                            <button type="submit" class="btn-hapus">Hapus</button>
-                                        </form>
+                                        <p>
+                                            Tambahkan kategori alat medis untuk mulai mengelola inventaris.
+                                        </p>
                                     </div>
+
                                 </td>
                             </tr>
 
-                        <?php endforeach; ?>
+                        <?php endif; ?>
 
-                    <?php else : ?>
+                    </tbody>
 
-                        <tr>
-                            <td colspan="5">
-                                Belum ada data kategori.
-                            </td>
-                        </tr>
+                </table>
 
-                    <?php endif; ?>
+            </div>
 
-                </tbody>
+            <!-- TABLE FOOTER -->
+            <div class="asset-table-footer">
 
-            </table>
+                <span>
+                    Menampilkan
+                    <strong><?= count($dataKategori); ?></strong>
+                    kategori
+                </span>
+
+                <span class="table-footer-status">
+                    <span></span>
+                    Data Kategori
+                </span>
+
+            </div>
 
         </div>
 
@@ -119,3 +211,7 @@ include '../includes/sidebar.php';
     <?php include '../includes/footer.php'; ?>
 
 </main>
+</div>
+
+</body>
+</html>

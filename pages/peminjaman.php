@@ -1,3 +1,4 @@
+
 <?php
 require_once '../includes/auth.php';
 require_once '../config/koneksi.php';
@@ -31,23 +32,42 @@ include '../includes/sidebar.php';
         </div>
     </div>
 
-    <section class="content">
+    <section class="content loan-page">
 
-        <h1 class="page-title">Data Peminjaman</h1>
+        <div class="page-heading-row">
+            <div>
+                <span class="section-overline">MANAJEMEN INVENTARIS</span>
+                <h1 class="page-title">Data Peminjaman</h1>
+                <p class="page-description">
+                    Pantau dan kelola aktivitas peminjaman alat medis.
+                </p>
+            </div>
 
-        <p class="page-description">
-            Mengelola data peminjaman alat medis.
-        </p>
+            <div class="asset-total">
+                <span class="asset-total-icon">↗</span>
+                <div>
+                    <strong><?= count($data); ?></strong>
+                    <small>Total Peminjaman</small>
+                </div>
+            </div>
+        </div>
 
-        <div class="card">
+        <div class="asset-table-card">
 
-            <a href="tambah_peminjaman.php" class="btn-primary">
-                + Tambah Peminjaman
-            </a>
+            <div class="asset-table-header">
+                <div>
+                    <h3>Daftar Peminjaman</h3>
+                    <p>Informasi lengkap peminjaman alat medis.</p>
+                </div>
 
-            <div style="overflow-x: auto; margin-top: 20px;">
+                <a href="tambah_peminjaman.php" class="btn-add-asset">
+                    <span>+</span> Tambah Peminjaman
+                </a>
+            </div>
 
-                <table class="data-table">
+            <div class="table-responsive">
+
+                <table class="asset-table loan-table">
 
                     <thead>
                         <tr>
@@ -73,30 +93,80 @@ include '../includes/sidebar.php';
 
                             <?php foreach ($data as $row) : ?>
 
+                                <?php
+                                $status = strtolower(trim($row['status_peminjaman'] ?? ''));
+                                $statusClass = 'status-neutral';
+
+                                if (in_array($status, ['dikembalikan', 'selesai'])) {
+                                    $statusClass = 'status-success';
+                                } elseif (in_array($status, ['dipinjam', 'berlangsung'])) {
+                                    $statusClass = 'status-process';
+                                } elseif (in_array($status, ['terlambat'])) {
+                                    $statusClass = 'status-cancelled';
+                                }
+                                ?>
+
                                 <tr>
-                                    <td><?= $no++; ?></td>
-
-                                    <td><?= htmlspecialchars($row['id_peminjaman']); ?></td>
-
                                     <td>
-                                        <?= htmlspecialchars($row['kode_alat'] . ' - ' . $row['nama_alat']); ?>
+                                        <span class="row-number"><?= $no++; ?></span>
                                     </td>
 
-                                    <td><?= htmlspecialchars($row['nama_peminjam']); ?></td>
+                                    <td>
+                                        <span class="loan-id">
+                                            <?= htmlspecialchars($row['id_peminjaman']); ?>
+                                        </span>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['unit_peminjam'] ?? '-'); ?></td>
+                                    <td>
+                                        <div class="loan-asset">
+                                            <strong><?= htmlspecialchars($row['nama_alat']); ?></strong>
+                                            <small><?= htmlspecialchars($row['kode_alat']); ?></small>
+                                        </div>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['tanggal_pinjam']); ?></td>
+                                    <td>
+                                        <span class="loan-borrower">
+                                            <?= htmlspecialchars($row['nama_peminjam']); ?>
+                                        </span>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['tanggal_jatuh_tempo']); ?></td>
+                                    <td>
+                                        <span class="loan-unit">
+                                            <?= htmlspecialchars($row['unit_peminjam'] ?? '-'); ?>
+                                        </span>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['jumlah_pinjam']); ?></td>
+                                    <td>
+                                        <span class="loan-date">
+                                            <?= htmlspecialchars($row['tanggal_pinjam']); ?>
+                                        </span>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['jumlah_kembali']); ?></td>
+                                    <td>
+                                        <span class="loan-date">
+                                            <?= htmlspecialchars($row['tanggal_jatuh_tempo']); ?>
+                                        </span>
+                                    </td>
 
-                                    <td><?= htmlspecialchars($row['status_peminjaman']); ?></td>
+                                    <td>
+                                        <span class="loan-quantity">
+                                            <?= htmlspecialchars($row['jumlah_pinjam']); ?>
+                                        </span>
+                                    </td>
 
-                                    <td class="aksi-kategori">
+                                    <td>
+                                        <span class="loan-quantity">
+                                            <?= htmlspecialchars($row['jumlah_kembali']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="procurement-status <?= $statusClass; ?>">
+                                            <?= htmlspecialchars($row['status_peminjaman']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td class="asset-actions loan-actions">
 
                                         <a href="edit_peminjaman.php?id=<?= urlencode($row['id_peminjaman']); ?>"
                                             class="btn-edit">
@@ -110,9 +180,10 @@ include '../includes/sidebar.php';
                                                 value="<?= htmlspecialchars($row['id_peminjaman']); ?>">
 
                                             <button type="submit" class="btn-hapus">
-                                                    Hapus
+                                                Hapus
                                             </button>
                                         </form>
+
                                     </td>
                                 </tr>
 
@@ -121,7 +192,12 @@ include '../includes/sidebar.php';
                         <?php else : ?>
 
                             <tr>
-                                <td colspan="11">Belum ada data peminjaman.</td>
+                                <td colspan="11" class="empty-table">
+                                    <div class="empty-table-content">
+                                        <span>Belum ada data peminjaman</span>
+                                        <small>Data peminjaman akan ditampilkan di sini.</small>
+                                    </div>
+                                </td>
                             </tr>
 
                         <?php endif; ?>
@@ -130,6 +206,15 @@ include '../includes/sidebar.php';
 
                 </table>
 
+            </div>
+
+            <div class="asset-table-footer">
+                <span class="table-footer-status">
+                    <span class="status-dot"></span>
+                    Data peminjaman
+                </span>
+
+                <span>Total <?= count($data); ?> data</span>
             </div>
 
         </div>

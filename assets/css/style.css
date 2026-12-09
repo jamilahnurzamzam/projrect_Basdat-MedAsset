@@ -1988,4 +1988,1751 @@ a:focus-visible {
         margin-top: 18px;
     }
 }
-git status
+
+
+/* =====================================================
+   MEDASSET — MODERN HEADER / NAVBAR
+   Fresh Healthcare Theme
+===================================================== */
+
+/* Navbar utama */
+.navbar {
+    min-height: 78px;
+    height: auto;
+    padding: 13px 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    background: linear-gradient(
+        110deg,
+        #FFFFFF 0%,
+        #FAFDFC 65%,
+        #F0F9F6 100%
+    );
+
+    border-bottom: 1px solid #DCEBE6;
+
+    box-shadow: 0 3px 12px rgba(62, 120, 110, 0.035);
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* Judul halaman */
+.navbar h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #285B5C;
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.45px;
+
+    line-height: 1.4;
+}
+
+/* Aksen dekoratif di samping judul */
+.navbar h2::before {
+    content: "";
+
+    display: inline-block;
+    width: 5px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #75C7B5,
+        #52AAA5
+    );
+}
+
+/* Informasi pengguna */
+.user-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    max-width: min(48vw, 360px);
+
+    padding: 8px 15px;
+
+    color: #47716D;
+
+    background: #EAF7F2;
+
+    border: 1px solid #D6ECE3;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    transition: all 0.2s ease;
+}
+
+/* Indikator sesi pengguna */
+.user-info::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #63B58D;
+
+    box-shadow: 0 0 0 4px #D9F0E5;
+}
+
+.user-info:hover {
+    background: #DDF3EA;
+    border-color: #BEDFD2;
+}
+
+/* Responsif tablet */
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 68px;
+        padding: 12px 19px;
+    }
+
+    .navbar h2 {
+        font-size: 16px;
+        gap: 9px;
+    }
+
+    .navbar h2::before {
+        height: 21px;
+    }
+
+    .user-info {
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+}
+
+/* Responsif ponsel */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 11px 14px;
+        gap: 8px;
+    }
+
+    .navbar h2 {
+        font-size: 14px;
+        letter-spacing: -0.3px;
+    }
+
+    .user-info {
+        max-width: 46%;
+        padding: 6px 9px;
+        font-size: 10px;
+        gap: 7px;
+    }
+
+    .user-info::before {
+        width: 7px;
+        height: 7px;
+        box-shadow: 0 0 0 3px #D9F0E5;
+    }
+}
+
+
+/* =====================================================
+   MEDASSET — DATA ALAT MEDIS
+   Fresh Healthcare Inventory Table
+===================================================== */
+
+.asset-page {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+/* PAGE HEADING */
+
+.page-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.page-heading-row .page-title {
+    margin-bottom: 5px;
+}
+
+.page-heading-row .page-description {
+    margin-bottom: 0;
+}
+
+.section-overline {
+    display: block;
+    color: #65A99F;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 7px;
+}
+
+/* TOTAL ASSET */
+
+.asset-total {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 17px;
+    background: linear-gradient(135deg, #E3F5EF, #E5F4F5);
+    border: 1px solid #D3EAE2;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.asset-total-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #368E82;
+    border-radius: 11px;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.asset-total strong {
+    display: block;
+    color: #327F76;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.asset-total small {
+    color: #799A92;
+    font-size: 10px;
+}
+
+
+/* TABLE CARD */
+
+.asset-table-card {
+    background: #FFFFFF;
+    border: 1px solid #DFEBE9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(56, 112, 112, 0.045);
+}
+
+/* TABLE HEADER */
+
+.asset-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 25px;
+    border-bottom: 1px solid #EDF3F1;
+}
+
+.asset-table-header h2 {
+    color: #294C50;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.asset-table-header p {
+    color: #8A9E9A;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ADD BUTTON */
+
+.btn-add-asset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 17px;
+    background: linear-gradient(135deg, #52AAA5, #398D87);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    border-radius: 11px;
+    box-shadow: 0 5px 12px rgba(56, 139, 126, 0.14);
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.btn-add-asset:hover {
+    background: linear-gradient(135deg, #398D87, #247F7C);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px rgba(56, 139, 126, 0.18);
+}
+
+.btn-add-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    background: rgba(255,255,255,.19);
+    border-radius: 6px;
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* TABLE WRAPPER */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.asset-table {
+    width: 100%;
+    min-width: 850px;
+    margin-top: 0;
+    border: none;
+    border-radius: 0;
+    border-spacing: 0;
+}
+
+/* TABLE HEAD */
+
+.asset-table th {
+    background: #F1F8F5;
+    color: #62847E;
+    padding: 15px 15px;
+    border-bottom: 1px solid #E2EEE8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .65px;
+    white-space: nowrap;
+}
+
+/* TABLE BODY */
+
+.asset-table td {
+    padding: 15px;
+    color: #58716E;
+    font-size: 12px;
+    border-bottom: 1px solid #EFF3F1;
+    vertical-align: middle;
+}
+
+.asset-table tbody tr {
+    transition: background .18s ease;
+}
+
+.asset-table tbody tr:hover {
+    background: #F4FAF7;
+}
+
+.asset-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NUMBER LABEL */
+
+.row-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 27px;
+    height: 27px;
+    background: #F0F6F3;
+    color: #66877C;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+/* ASSET CODE */
+
+.asset-code {
+    display: inline-block;
+    padding: 5px 8px;
+    color: #398B81;
+    background: #E7F5F0;
+    border: 1px solid #D9ECE4;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* ASSET NAME */
+
+.asset-name {
+    color: #34565A;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* CATEGORY BADGE */
+
+.category-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    color: #547DA5;
+    background: #EAF2FA;
+    border: 1px solid #DFEAF7;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* LOCATION */
+
+.asset-location {
+    color: #617C76;
+    font-size: 11px;
+}
+
+/* UNIT */
+
+.unit-label {
+    display: inline-block;
+    padding: 4px 9px;
+    color: #9170A5;
+    background: #F2EDFA;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ACTION BUTTONS */
+
+.asset-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.asset-actions form {
+    margin: 0;
+}
+
+.asset-actions .btn-edit,
+.asset-actions .btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 67px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .18s ease;
+}
+
+.asset-actions .btn-edit {
+    background: #E6F3ED;
+    color: #3D8B70;
+    border: 1px solid #D5EAE0;
+}
+
+.asset-actions .btn-edit:hover {
+    background: #D6EDE1;
+    color: #287151;
+}
+
+.asset-actions .btn-hapus {
+    background: #FCEDEE;
+    color: #B65D65;
+    border: 1px solid #F3DBDD;
+}
+
+.asset-actions .btn-hapus:hover {
+    background: #F8DFE1;
+    color: #A4424C;
+}
+
+
+/* EMPTY TABLE */
+
+.empty-table {
+    text-align: center !important;
+    padding: 45px 20px !important;
+}
+
+.empty-table-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.empty-table-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    color: #70ACA0;
+    background: #EAF6F1;
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+.empty-table-content strong {
+    color: #4D706C;
+    font-size: 13px;
+}
+
+.empty-table-content p {
+    color: #91A59E;
+    font-size: 11px;
+}
+
+
+/* TABLE FOOTER */
+
+.asset-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: #FCFEFD;
+    border-top: 1px solid #EDF3F1;
+    color: #879C96;
+    font-size: 10px;
+}
+
+.asset-table-footer strong {
+    color: #438B7E;
+    font-weight: 800;
+}
+
+.table-footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #66958A;
+    font-weight: 650;
+}
+
+.table-footer-status span {
+    width: 6px;
+    height: 6px;
+    background: #66B58C;
+    border-radius: 50%;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .asset-page {
+        padding: 20px 16px 30px;
+    }
+
+    .page-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .asset-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .asset-table-footer {
+        padding: 13px 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .asset-total {
+        width: 100%;
+    }
+
+    .asset-table-header h2 {
+        font-size: 15px;
+    }
+
+    .btn-add-asset {
+        width: 100%;
+    }
+
+    .asset-table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================================
+   MEDASSET — DATA KATEGORI
+===================================================== */
+
+.category-description {
+    color: #718781 !important;
+    font-size: 11px !important;
+    line-height: 1.7;
+    max-width: 350px;
+}
+
+.aksi-kategori {
+    justify-content: flex-start;
+}
+
+.aksi-kategori form {
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .category-description {
+        min-width: 220px;
+    }
+}
+
+/* =====================================================
+   MEDASSET — DATA LOKASI
+===================================================== */
+
+.location-building {
+    display: inline-block;
+    padding: 5px 9px;
+    color: #547DA5;
+    background: #EAF2FA;
+    border: 1px solid #DFEAF7;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.location-floor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 5px 8px;
+    color: #9170A5;
+    background: #F2EDFA;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.location-description {
+    color: #718781 !important;
+    font-size: 11px !important;
+    line-height: 1.7;
+    min-width: 180px;
+}
+
+@media (max-width: 768px) {
+    .location-description {
+        min-width: 180px;
+    }
+}
+
+
+/* =====================================================
+   MEDASSET — DATA SUPPLIER
+===================================================== */
+
+.supplier-address {
+    color: #718781 !important;
+    font-size: 11px !important;
+    line-height: 1.7;
+    min-width: 180px;
+    max-width: 260px;
+}
+
+.supplier-phone {
+    display: inline-block;
+    padding: 5px 9px;
+    color: #478D83;
+    background: #E9F5F0;
+    border: 1px solid #DCEEE6;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.supplier-email {
+    color: #6485A5;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .supplier-address {
+        min-width: 180px;
+    }
+}
+
+
+/* =====================================================
+   MEDASSET — DATA PENGADAAN
+===================================================== */
+
+.procurement-table {
+    min-width: 1050px;
+}
+
+/* TANGGAL */
+
+.procurement-date {
+    color: #6485A5;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* PETUGAS */
+
+.procurement-staff {
+    color: #657F78;
+    font-size: 11px;
+}
+
+/* NOMOR FAKTUR */
+
+.invoice-number {
+    display: inline-block;
+    padding: 5px 8px;
+    color: #9170A5;
+    background: #F2EDFA;
+    border: 1px solid #E9DFF4;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* STATUS */
+
+.procurement-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.procurement-status > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-success {
+    color: #42866B;
+    background: #E7F5EC;
+}
+
+.status-success > span {
+    background: #63B68A;
+}
+
+.status-process {
+    color: #A47D3D;
+    background: #FFF5DF;
+}
+
+.status-process > span {
+    background: #E5B65E;
+}
+
+.status-cancelled {
+    color: #B65D65;
+    background: #FCEDEE;
+}
+
+.status-cancelled > span {
+    background: #D98289;
+}
+
+.status-neutral {
+    color: #718781;
+    background: #EDF2F0;
+}
+
+.status-neutral > span {
+    background: #9AADA5;
+}
+
+/* DETAIL BUTTON */
+
+.procurement-actions .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    padding: 7px 9px;
+    color: #5685A7;
+    background: #EAF2FA;
+    border: 1px solid #DCEAF5;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: all .18s ease;
+}
+
+.procurement-actions .btn-detail:hover {
+    color: #3E6F94;
+    background: #DCEBF7;
+}
+
+.procurement-actions {
+    gap: 6px;
+}
+
+.procurement-actions .btn-edit,
+.procurement-actions .btn-hapus {
+    min-width: 58px;
+}
+
+@media (max-width: 768px) {
+    .procurement-table {
+        min-width: 1050px;
+    }
+}
+
+/* =========================================
+   DATA PEMINJAMAN - FRESH HEALTHCARE
+========================================= */
+
+.loan-table {
+    min-width: 1350px;
+}
+
+.loan-id {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #e9f7f4;
+    color: #248b7c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.loan-asset {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 130px;
+}
+
+.loan-asset strong {
+    color: #344d50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.loan-asset small {
+    color: #86a09f;
+    font-size: 11px;
+}
+
+.loan-borrower {
+    color: #52696b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.loan-unit {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #f0f3ff;
+    color: #6979b5;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.loan-date {
+    color: #647b7c;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.loan-quantity {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #f1f8f7;
+    color: #398b80;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.loan-actions {
+    white-space: nowrap;
+}
+
+.loan-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.loan-table .empty-table {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.loan-table .empty-table-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    color: #607879;
+    font-weight: 600;
+}
+
+.loan-table .empty-table-content small {
+    color: #9aacab;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .loan-table {
+        min-width: 1200px;
+    }
+
+    .loan-page .page-heading-row {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .loan-page .asset-total {
+        flex-shrink: 0;
+    }
+}
+
+
+/* =========================================
+   DATA PEMELIHARAAN - FRESH HEALTHCARE
+========================================= */
+
+.maintenance-table {
+    min-width: 1250px;
+}
+
+.maintenance-id {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #e9f7f4;
+    color: #248b7c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.maintenance-asset {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+}
+
+.maintenance-asset strong {
+    color: #344d50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.maintenance-asset small {
+    color: #86a09f;
+    font-size: 11px;
+}
+
+.maintenance-staff {
+    color: #52696b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.maintenance-date {
+    color: #647b7c;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.maintenance-type {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #f0f3ff;
+    color: #6979b5;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.maintenance-description {
+    display: inline-block;
+    max-width: 180px;
+    color: #718687;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.maintenance-cost {
+    color: #398b80;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.maintenance-actions {
+    white-space: nowrap;
+}
+
+.maintenance-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.maintenance-table .empty-table {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.maintenance-table .empty-table-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    color: #607879;
+    font-weight: 600;
+}
+
+.maintenance-table .empty-table-content small {
+    color: #9aacab;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .maintenance-table {
+        min-width: 1150px;
+    }
+
+    .maintenance-page .page-heading-row {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .maintenance-page .asset-total {
+        flex-shrink: 0;
+    }
+}
+
+/* =========================================
+   DATA PETUGAS - FRESH HEALTHCARE
+========================================= */
+
+.staff-table {
+    min-width: 1050px;
+}
+
+.staff-id {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #e9f7f4;
+    color: #248b7c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.staff-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.staff-name strong {
+    color: #344d50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.staff-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #e4f5ef;
+    color: #328c7d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.staff-username {
+    color: #748b8b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.staff-phone {
+    color: #647b7c;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.staff-role {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.staff-role-admin {
+    background: #f0eaff;
+    color: #8066b5;
+}
+
+.staff-role-petugas {
+    background: #e5f4fb;
+    color: #4288a8;
+}
+
+.staff-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.staff-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.staff-active {
+    background: #e6f6ed;
+    color: #38966b;
+}
+
+.staff-active > span {
+    background: #49b77d;
+}
+
+.staff-inactive {
+    background: #fff0ed;
+    color: #d47b6e;
+}
+
+.staff-inactive > span {
+    background: #dc887b;
+}
+
+.staff-actions {
+    white-space: nowrap;
+}
+
+.staff-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.staff-table .empty-table {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.staff-table .empty-table-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    color: #607879;
+    font-weight: 600;
+}
+
+.staff-table .empty-table-content small {
+    color: #9aacab;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .staff-table {
+        min-width: 950px;
+    }
+
+    .staff-page .page-heading-row {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .staff-page .asset-total {
+        flex-shrink: 0;
+    }
+}
+
+/* =========================================
+   MEDASSET - HALAMAN LAPORAN
+========================================= */
+
+.report-page {
+    padding-bottom: 40px;
+}
+
+/* HEADER LAPORAN */
+
+.report-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.report-overline {
+    display: inline-block;
+    color: #319b87;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.report-heading .page-title {
+    margin-bottom: 8px;
+}
+
+.report-heading .page-description {
+    margin-top: 0;
+    color: #82938f;
+    font-size: 14px;
+}
+
+/* JUDUL SETIAP BAGIAN */
+
+.report-section-heading {
+    margin: 30px 0 16px;
+}
+
+.report-section-heading h3 {
+    color: #294b45;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.report-section-heading p {
+    color: #8a9b96;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* KARTU RINGKASAN */
+
+.report-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.report-summary-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 155px;
+    padding: 21px 19px;
+    border: 1px solid rgba(220, 235, 229, 0.9);
+    border-radius: 19px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.report-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(54, 105, 91, 0.09);
+}
+
+.report-summary-card::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    right: -30px;
+    bottom: -42px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.summary-mint {
+    background: linear-gradient(135deg, #e1f6ed, #f2fbf6);
+}
+
+.summary-blue {
+    background: linear-gradient(135deg, #e4f1ff, #f3f8ff);
+}
+
+.summary-purple {
+    background: linear-gradient(135deg, #eee9ff, #f8f6ff);
+}
+
+.summary-peach {
+    background: linear-gradient(135deg, #fff0e5, #fff8f2);
+}
+
+.summary-cyan {
+    background: linear-gradient(135deg, #dff5f7, #f1fbfc);
+}
+
+.report-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #438f7e;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.report-summary-card p {
+    margin: 0 0 5px;
+    color: #71837d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-summary-card h2 {
+    margin: 0;
+    color: #294b45;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.report-summary-card > span {
+    display: block;
+    margin-top: 5px;
+    color: #91a19b;
+    font-size: 11px;
+}
+
+/* KARTU STATUS AKTIVITAS */
+
+.report-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.report-status-card {
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e7efeb;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(43, 83, 70, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-status-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 23px rgba(43, 83, 70, 0.07);
+}
+
+.report-status-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf2ef;
+}
+
+.report-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: #eaf7f1;
+    color: #319b87;
+    font-size: 19px;
+}
+
+.report-status-title h4 {
+    margin: 0;
+    color: #35574f;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.report-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f4f2;
+    color: #788b84;
+    font-size: 13px;
+}
+
+.report-status-row:last-child {
+    border-bottom: none;
+}
+
+.report-status-row strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: #eaf7f1;
+    color: #319b87;
+    font-size: 12px;
+}
+
+.report-empty {
+    color: #9ba9a3;
+    font-size: 13px;
+    text-align: center;
+    padding: 12px 0;
+}
+
+/* RIWAYAT AKTIVITAS */
+
+.report-history-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5eee9;
+    border-radius: 19px;
+    box-shadow: 0 5px 20px rgba(43, 83, 70, 0.045);
+}
+
+.report-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf2ef;
+}
+
+.report-history-header h3 {
+    margin: 0 0 5px;
+    color: #31554b;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.report-history-header p {
+    margin: 0;
+    color: #91a19b;
+    font-size: 12px;
+}
+
+.report-history-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #e9f7f1;
+    color: #32947f;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-history-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.report-history-table thead {
+    background: #f5faf7;
+}
+
+.report-history-table th {
+    padding: 15px 17px;
+    color: #789088;
+    font-size: 11px;
+    font-weight: 750;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.report-history-table td {
+    padding: 15px 17px;
+    color: #657b73;
+    font-size: 12px;
+    border-bottom: 1px solid #eff3f0;
+}
+
+.report-history-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.report-history-table tbody tr:hover {
+    background: #f8fcf9;
+}
+
+.report-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-history-table td strong {
+    color: #3d6659;
+    font-weight: 700;
+}
+
+.report-type {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #edf7f2;
+    color: #438b78;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.report-status-badge {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #f0f4f2;
+    color: #6e837a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.report-empty-table {
+    padding: 35px !important;
+    color: #9ba9a3 !important;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .report-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .report-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .report-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .report-summary-card {
+        min-height: 145px;
+        padding: 16px;
+    }
+
+    .report-summary-card h2 {
+        font-size: 23px;
+    }
+
+    .report-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .report-section-heading {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .report-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   CETAK LAPORAN MEDASSET
+======================================== */
+
+.btn-print-report {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #35b9a3, #55c9bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(53, 185, 163, 0.18);
+    transition: all 0.25s ease;
+}
+
+.btn-print-report:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(53, 185, 163, 0.25);
+}
+
+.btn-print-report span {
+    font-size: 18px;
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #222222 !important;
+        font-size: 11px;
+    }
+
+    .sidebar,
+    .navbar,
+    .footer,
+    .btn-print-report {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .content,
+    .report-page {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .report-heading {
+        margin-bottom: 20px !important;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #35b9a3;
+    }
+
+    .report-summary-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .report-status-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .report-summary-card,
+    .report-status-card,
+    .report-history-card {
+        box-shadow: none !important;
+        border: 1px solid #dddddd !important;
+        break-inside: avoid;
+    }
+
+    .report-section-heading {
+        margin-top: 20px !important;
+    }
+
+    .report-history-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+    }
+
+    .report-history-table th,
+    .report-history-table td {
+        border: 1px solid #dddddd !important;
+        padding: 8px !important;
+        color: #222222 !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    .report-history-card {
+        overflow: visible !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+
+
+
+
+

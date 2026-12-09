@@ -1,4 +1,6 @@
+
 <?php
+
 require_once '../includes/auth.php';
 require_once '../config/koneksi.php';
 
@@ -20,9 +22,12 @@ $dataPengadaan = $query->fetchAll();
 
 include '../includes/header.php';
 include '../includes/sidebar.php';
+
 ?>
 
 <main class="main-content">
+
+    <!-- NAVBAR -->
     <div class="navbar">
         <h2>Data Pengadaan</h2>
 
@@ -32,101 +37,233 @@ include '../includes/sidebar.php';
         </div>
     </div>
 
-    <section class="content">
-        <h1 class="page-title">Data Pengadaan</h1>
+    <section class="content asset-page">
 
-        <p class="page-description">
-            Kelola pencatatan pengadaan alat medis dari supplier.
-        </p>
+        <!-- PAGE HEADING -->
+        <div class="page-heading-row">
 
-        <div class="card">
-            <a href="tambah_pengadaan.php" class="btn-primary">
-                + Tambah Pengadaan
-            </a>
+            <div>
+                <span class="section-overline">MANAJEMEN INVENTARIS</span>
 
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>ID Pengadaan</th>
-                        <th>Tanggal</th>
-                        <th>Supplier</th>
-                        <th>Petugas</th>
-                        <th>No. Faktur</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+                <h1 class="page-title">Data Pengadaan</h1>
 
-                <tbody>
-                    <?php if (count($dataPengadaan) > 0) : ?>
+                <p class="page-description">
+                    Kelola pencatatan transaksi pengadaan alat medis
+                    beserta supplier dan petugas yang bertanggung jawab.
+                </p>
+            </div>
 
-                        <?php $no = 1; ?>
+            <div class="asset-total">
+                <span class="asset-total-icon">↗</span>
 
-                        <?php foreach ($dataPengadaan as $pengadaan) : ?>
+                <div>
+                    <strong><?= number_format(count($dataPengadaan), 0, ',', '.'); ?></strong>
+                    <small>Total Pengadaan</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TABLE CARD -->
+        <div class="asset-table-card">
+
+            <div class="asset-table-header">
+
+                <div>
+                    <span class="section-overline">PROCUREMENT MANAGEMENT</span>
+
+                    <h2>Riwayat Pengadaan</h2>
+
+                    <p>
+                        Daftar transaksi pengadaan alat medis yang tercatat.
+                    </p>
+                </div>
+
+                <a href="tambah_pengadaan.php" class="btn-add-asset">
+                    <span class="btn-add-icon">+</span>
+                    Tambah Pengadaan
+                </a>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table class="data-table asset-table procurement-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID Pengadaan</th>
+                            <th>Tanggal</th>
+                            <th>Supplier</th>
+                            <th>Petugas</th>
+                            <th>No. Faktur</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <?php if (count($dataPengadaan) > 0) : ?>
+
+                            <?php $no = 1; ?>
+
+                            <?php foreach ($dataPengadaan as $pengadaan) : ?>
+
+                                <tr>
+
+                                    <td>
+                                        <span class="row-number">
+                                            <?= $no++; ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="asset-code">
+                                            <?= htmlspecialchars($pengadaan['id_pengadaan']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="procurement-date">
+                                            <?= htmlspecialchars($pengadaan['tanggal_pengadaan']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="asset-name">
+                                            <?= htmlspecialchars($pengadaan['nama_supplier']); ?>
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="procurement-staff">
+                                            <?= htmlspecialchars($pengadaan['nama_petugas']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="invoice-number">
+                                            <?= htmlspecialchars($pengadaan['no_faktur'] ?? '-'); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <?php
+                                        $status = strtolower($pengadaan['status_pengadaan']);
+                                        $statusClass = 'status-neutral';
+
+                                        if ($status === 'selesai') {
+                                            $statusClass = 'status-success';
+                                        } elseif ($status === 'proses' || $status === 'diproses') {
+                                            $statusClass = 'status-process';
+                                        } elseif ($status === 'dibatalkan') {
+                                            $statusClass = 'status-cancelled';
+                                        }
+                                        ?>
+
+                                        <span class="procurement-status <?= $statusClass; ?>">
+                                            <span></span>
+                                            <?= htmlspecialchars(ucfirst($pengadaan['status_pengadaan'])); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="asset-actions procurement-actions">
+
+                                            <a
+                                                href="detail_pengadaan.php?id=<?= urlencode($pengadaan['id_pengadaan']); ?>"
+                                                class="btn-detail"
+                                            >
+                                                Detail
+                                            </a>
+
+                                            <a
+                                                href="edit_pengadaan.php?id=<?= urlencode($pengadaan['id_pengadaan']); ?>"
+                                                class="btn-edit"
+                                            >
+                                                <span aria-hidden="true">✎</span>
+                                                Edit
+                                            </a>
+
+                                            <form
+                                                action="hapus_pengadaan.php"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus pengadaan ini?')"
+                                            >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_pengadaan"
+                                                    value="<?= htmlspecialchars($pengadaan['id_pengadaan']); ?>"
+                                                >
+
+                                                <button type="submit" class="btn-hapus">
+                                                    <span aria-hidden="true">×</span>
+                                                    Hapus
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        <?php else : ?>
+
                             <tr>
-                                <td><?= $no++; ?></td>
+                                <td colspan="8" class="empty-table">
 
-                                <td>
-                                    <?= htmlspecialchars($pengadaan['id_pengadaan']); ?>
-                                </td>
+                                    <div class="empty-table-content">
+                                        <span class="empty-table-icon">↗</span>
 
-                                <td>
-                                    <?= htmlspecialchars($pengadaan['tanggal_pengadaan']); ?>
-                                </td>
+                                        <strong>Belum Ada Data Pengadaan</strong>
 
-                                <td>
-                                    <?= htmlspecialchars($pengadaan['nama_supplier']); ?>
-                                </td>
+                                        <p>
+                                            Belum ada transaksi pengadaan yang tercatat.
+                                        </p>
+                                    </div>
 
-                                <td>
-                                    <?= htmlspecialchars($pengadaan['nama_petugas']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($pengadaan['no_faktur'] ?? '-'); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars(ucfirst($pengadaan['status_pengadaan'])); ?>
-                                </td>
-
-                                <td class="aksi-kategori">
-                                    <a href="detail_pengadaan.php?id=<?= urlencode($pengadaan['id_pengadaan']); ?>"
-                                        class="btn-edit">
-                                        Detail
-                                    </a>
-
-                                    <a href="edit_pengadaan.php?id=<?= urlencode($pengadaan['id_pengadaan']); ?>"
-                                        class="btn-edit">
-                                        Edit
-                                    </a>
-
-                                    <form action="hapus_pengadaan.php" method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus pengadaan ini?')">
-
-                                        <input type="hidden" name="id_pengadaan"
-                                            value="<?= htmlspecialchars($pengadaan['id_pengadaan']); ?>">
-
-                                        <button type="submit" class="btn-hapus">
-                                            Hapus
-                                        </button>
-                                    </form>
                                 </td>
                             </tr>
-                        <?php endforeach; ?>
 
-                    <?php else : ?>
+                        <?php endif; ?>
 
-                        <tr>
-                            <td colspan="7">Belum ada data pengadaan.</td>
-                        </tr>
+                    </tbody>
 
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                </table>
+
+            </div>
+
+            <!-- TABLE FOOTER -->
+            <div class="asset-table-footer">
+
+                <span>
+                    Menampilkan
+                    <strong><?= count($dataPengadaan); ?></strong>
+                    transaksi pengadaan
+                </span>
+
+                <span class="table-footer-status">
+                    <span></span>
+                    Riwayat Pengadaan
+                </span>
+
+            </div>
+
         </div>
+
     </section>
 
     <?php include '../includes/footer.php'; ?>
+
 </main>
+</div>
+
+</body>
+</html>
